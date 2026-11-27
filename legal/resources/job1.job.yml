@@ -1,0 +1,27 @@
+resources:
+  jobs:
+    job1:
+      name: job1
+      tasks:
+        - task_key: reading_data_from_table
+          disabled: false
+          email_notifications: {}
+          environment_key: reading_data_from_table_environment
+          notebook_task:
+            notebook_path: ../src/job1/Bronze to silver.ipynb
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      environments:
+        - environment_key: reading_data_from_table_environment
+          spec:
+            environment_version: "6"
+      max_concurrent_runs: 1
+      parent_path: /Workspace/Users/govardhan1005reddy@gmail.com
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      timeout_seconds: 0
+      webhook_notifications: {}
